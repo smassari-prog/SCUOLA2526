@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecnologie Informatiche - Esercizi Interattivi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: #6c757d;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+        }
+
+        .tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .theory-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .theory-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .exercise {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+        }
+
+        .exercise:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .exercise h4 {
+            color: #495057;
+            margin-bottom: 15px;
+        }
+
+        input[type="text"], input[type="number"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            margin: 10px 0;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 2px solid #bee5eb;
+        }
+
+        .score-board {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+
+        .binary-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 5px;
+            margin: 10px 0;
+        }
+
+        .binary-cell {
+            padding: 10px;
+            text-align: center;
+            background: #e9ecef;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .choice-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .choice-btn:hover {
+            background: #f8f9fa;
+            border-color: #667eea;
+        }
+
+        .choice-btn.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🖥️ Tecnologie Informatiche</h1>
+            <p>Esercizi Interattivi - Modulo 1</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showSection('teoria')">📚 Teoria</button>
+            <button class="tab" onclick="showSection('conversioni')">🔢 Conversioni</button>
+            <button class="tab" onclick="showSection('multipli')">📊 Multipli</button>
+            <button class="tab" onclick="showSection('codifica')">💻 Codifica ASCII</button>
+            <button class="tab" onclick="showSection('quiz')">🎯 Quiz</button>
+        </div>
+
+        <div class="content">
+            <!-- SEZIONE TEORIA -->
+            <div id="teoria" class="section active">
+                <h2 style="color: #667eea; margin-bottom: 20px;">Concetti Fondamentali</h2>
+                
+                <div class="theory-box">
+                    <h3>💾 Dato vs Informazione</h3>
+                    <p><strong>Dato:</strong> Descrizione elementare (es: "25")</p>
+                    <p><strong>Informazione:</strong> Dato interpretato in un contesto (es: "25°C = temperatura ambiente")</p>
+                </div>
+
+                <div class="theory-box">
+                    <h3>🔧 Hardware vs Software</h3>
+                    <p><strong>Hardware:</strong> Parte fisica e tangibile (CPU, RAM, schermo, tastiera)</p>
+                    <p><strong>Software:</strong> Parte intangibile (Windows, Word, app)</p>
+                </div>
+
+                <div class="theory-box">
+                    <h3>🔢 Bit e Byte</h3>
+                    <p><strong>Bit (b):</strong> Unità minima, può valere 0 o 1</p>
+                    <p><strong>Byte (B):</strong> 8 bit = 1 Byte</p>
+                    <p><strong>Sistema binario:</strong> I computer usano solo 0 e 1</p>
+                </div>
+
+                <div class="theory-box">
+                    <h3>📏 Multipli</h3>
+                    <p>kilo (k) = 10³ = 1.000</p>
+                    <p>Mega (M) = 10⁶ = 1.000.000</p>
+                    <p>Giga (G) = 10⁹ = 1.000.000.000</p>
+                    <p>Tera (T) = 10¹² = 1.000.000.000.000</p>
+                </div>
+            </div>
+
+            <!-- SEZIONE CONVERSIONI -->
+            <div id="conversioni" class="section">
+                <h2 style="color: #667eea; margin-bottom: 20px;">Conversioni Base 2 ⇄ Base 10</h2>
+                
+                <div class="theory-box">
+                    <h3>📖 Come si converte da Base 10 a Base 2?</h3>
+                    <p><strong>Metodo delle divisioni successive:</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>Dividi il numero per 2 e annota il resto (0 o 1)</li>
+                        <li>Prendi il quoziente e dividilo ancora per 2</li>
+                        <li>Continua finché il quoziente diventa 0</li>
+                        <li>I resti letti dal basso verso l'alto danno il numero binario</li>
+                    </ol>
+                    <p style="margin-top: 15px;"><strong>Esempio: 13 in binario</strong></p>
+                    <div style="background: white; padding: 15px; border-radius: 8px; margin-top: 10px; font-family: monospace;">
+                        13 : 2 = 6 resto <strong>1</strong> ←<br>
+                        6 : 2 = 3 resto <strong>0</strong> ←<br>
+                        3 : 2 = 1 resto <strong>1</strong> ←<br>
+                        1 : 2 = 0 resto <strong>1</strong> ←<br>
+                        <br>
+                        Leggi dal basso: <strong>1101</strong>
+                    </div>
+                </div>
+
+                <div class="theory-box">
+                    <h3>📖 Come si converte da Base 2 a Base 10?</h3>
+                    <p><strong>Metodo delle potenze di 2:</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>Scrivi il numero binario</li>
+                        <li>Assegna a ogni cifra (partendo da destra) la potenza di 2 corrispondente</li>
+                        <li>Moltiplica ogni cifra per la sua potenza di 2</li>
+                        <li>Somma tutti i risultati</li>
+                    </ol>
+                    <p style="margin-top: 15px;"><strong>Esempio: 1011 in decimale</strong></p>
+                    <div style="background: white; padding: 15px; border-radius: 8px; margin-top: 10px; font-family: monospace;">
+                        Posizioni:  &nbsp;&nbsp;3 &nbsp;&nbsp;2 &nbsp;&nbsp;1 &nbsp;&nbsp;0<br>
+                        Numero: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 &nbsp;&nbsp;0 &nbsp;&nbsp;1 &nbsp;&nbsp;1<br>
+                        Potenze: &nbsp;&nbsp;&nbsp;2³ &nbsp;2² &nbsp;2¹ &nbsp;2⁰<br>
+                        Valori: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;8 &nbsp;&nbsp;4 &nbsp;&nbsp;2 &nbsp;&nbsp;1<br>
+                        <br>
+                        1×8 + 0×4 + 1×2 + 1×1 = <strong>11</strong>
+                    </div>
+                    <p style="margin-top: 15px; color: #666;">💡 <strong>Ricorda:</strong> 2⁰=1, 2¹=2, 2²=4, 2³=8, 2⁴=16, 2⁵=32, 2⁶=64, 2⁷=128</p>
+                </div>
+
+                <div class="exercise">
+                    <h4>🔄 Converti da Base 10 a Base 2</h4>
+                    <p>Inserisci un numero decimale (0-255):</p>
+                    <input type="number" id="dec2bin" min="0" max="255" placeholder="Es: 42">
+                    <button class="btn" onclick="convertDec2Bin()">Converti in Binario</button>
+                    <button class="btn" style="background: #6c757d;" onclick="showStepsDec2Bin()">Mostra Passaggi</button>
+                    <div id="result-dec2bin"></div>
+                </div>
+
+                <div class="exercise">
+                    <h4>🔄 Converti da Base 2 a Base 10</h4>
+                    <p>Inserisci un numero binario (solo 0 e 1):</p>
+                    <input type="text" id="bin2dec" placeholder="Es: 101010">
+                    <button class="btn" onclick="convertBin2Dec()">Converti in Decimale</button>
+                    <div id="result-bin2dec"></div>
+                </div>
+
+                <div class="exercise">
+                    <h4>🎮 Esercizi Guidati</h4>
+                    <p><strong>Esercizio 1:</strong> Converti 67 in binario</p>
+                    <input type="text" id="ex-67" placeholder="Inserisci il risultato binario">
+                    <button class="btn" onclick="checkBinary('ex-67', 67)">Verifica</button>
+                    <button class="btn" style="background: #17a2b8;" onclick="showHint(67)">Aiuto</button>
+                    <div id="result-ex-67"></div>
+
+                    <p style="margin-top: 20px;"><strong>Esercizio 2:</strong> Converti 10110 in decimale</p>
+                    <input type="number" id="ex-binary" placeholder="Inserisci il risultato decimale">
+                    <button class="btn" onclick="checkDecimal('ex-binary', '10110', 22)">Verifica</button>
+                    <button class="btn" style="background: #17a2b8;" onclick="showHintBin2Dec('10110')">Aiuto</button>
+                    <div id="result-ex-binary"></div>
+                </div>
+            </div>
+
+            <!-- SEZIONE MULTIPLI -->
+            <div id="multipli" class="section">
+                <h2 style="color: #667eea; margin-bottom: 20px;">Multipli di Bit e Byte</h2>
+                
+                <div class="score-board">
+                    <div>Punteggio: <span id="score">0</span> / <span id="total">0</span></div>
+                </div>
+
+                <div class="exercise">
+                    <h4>🧮 Convertitore Universale</h4>
+                    <p>Valore:</p>
+                    <input type="number" id="multi-value" placeholder="Es: 7">
+                    <p>Unità di partenza:</p>
+                    <select id="from-unit" style="width: 100%; padding: 12px; border-radius: 8px; margin: 10px 0;">
+                        <option value="b">bit (b)</option>
+                        <option value="B">Byte (B)</option>
+                        <option value="kb">kilobit (kb)</option>
+                        <option value="kB">kiloByte (kB)</option>
+                        <option value="Mb">Megabit (Mb)</option>
+                        <option value="MB">MegaByte (MB)</option>
+                        <option value="Gb">Gigabit (Gb)</option>
+                        <option value="GB">GigaByte (GB)</option>
+                        <option value="Tb">Terabit (Tb)</option>
+                        <option value="TB">TeraByte (TB)</option>
+                    </select>
+                    <p>Unità di arrivo:</p>
+                    <select id="to-unit" style="width: 100%; padding: 12px; border-radius: 8px; margin: 10px 0;">
+                        <option value="b">bit (b)</option>
+                        <option value="B">Byte (B)</option>
+                        <option value="kb">kilobit (kb)</option>
+                        <option value="kB">kiloByte (kB)</option>
+                        <option value="Mb">Megabit (Mb)</option>
+                        <option value="MB">MegaByte (MB)</option>
+                        <option value="Gb">Gigabit (Gb)</option>
+                        <option value="GB">GigaByte (GB)</option>
+                        <option value="Tb">Terabit (Tb)</option>
+                        <option value="TB">TeraByte (TB)</option>
+                    </select>
+                    <button class="btn" onclick="convertUnits()">Converti</button>
+                    <div id="result-units"></div>
+                </div>
+
+                <div class="exercise">
+                    <h4>📝 Esercizi Pratici</h4>
+                    <p><strong>1)</strong> 10B quanti bit sono?</p>
+                    <input type="number" id="ex1" placeholder="Risposta">
+                    <button class="btn" onclick="checkAnswer('ex1', 80, 'bit')">Verifica</button>
+                    <div id="result-ex1"></div>
+
+                    <p style="margin-top: 20px;"><strong>2)</strong> 50MB quanti kb sono?</p>
+                    <input type="number" id="ex2" placeholder="Risposta">
+                    <button class="btn" onclick="checkAnswer('ex2', 400000, 'kb')">Verifica</button>
+                    <div id="result-ex2"></div>
+                </div>
+            </div>
+
+            <!-- SEZIONE CODIFICA ASCII -->
+            <div id="codifica" class="section">
+                <h2 style="color: #667eea; margin-bottom: 20px;">Codifica ASCII</h2>
+
+                <div class="theory-box">
+                    <h3>📖 Cos'è il codice ASCII?</h3>
+                    <p><strong>ASCII</strong> (American Standard Code for Information Interchange) è un sistema che associa a ogni carattere (lettere, numeri, simboli) un numero da 0 a 127.</p>
+                    <p style="margin-top: 10px;"><strong>Come funziona la codifica:</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>Ogni carattere ha un codice decimale (es: 'A' = 65)</li>
+                        <li>Il codice decimale viene convertito in binario a 8 bit (65 = 01000001)</li>
+                        <li>Più caratteri formano una sequenza di bit</li>
+                    </ol>
+                    <div style="background: white; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                        <strong>💡 Valori importanti da ricordare:</strong><br>
+                        • Spazio = 32 (00100000)<br>
+                        • '0'-'9' = 48-57<br>
+                        • 'A'-'Z' = 65-90 (maiuscole)<br>
+                        • 'a'-'z' = 97-122 (minuscole)<br>
+                        • Differenza maiuscola/minuscola = 32 (es: 'A'=65, 'a'=97)
+                    </div>
+                </div>
+
+                <div class="theory-box">
+                    <h3>📖 Come si codifica un testo?</h3>
+                    <p><strong>Esempio: codificare "Hi"</strong></p>
+                    <div style="background: white; padding: 15px; border-radius: 8px; margin-top: 10px; font-family: monospace;">
+                        1. 'H' → cerca nella tabella ASCII → 72<br>
+                        2. 72 in binario → 01001000<br>
+                        3. 'i' → cerca nella tabella ASCII → 105<br>
+                        4. 105 in binario → 01101001<br>
+                        <br>
+                        <strong>Risultato: 0100100001101001</strong>
+                    </div>
+                </div>
+
+                <div class="theory-box">
+                    <h3>📖 Come si decodifica?</h3>
+                    <p><strong>Esempio: decodificare "0100100001101001"</strong></p>
+                    <div style="background: white; padding: 15px; border-radius: 8px; margin-top: 10px; font-family: monospace;">
+                        1. Dividi in blocchi da 8 bit: 01001000 | 01101001<br>
+                        2. 01001000 → converti in decimale → 72<br>
+                        3. Cerca 72 nella tabella ASCII → 'H'<br>
+                        4. 01101001 → converti in decimale → 105<br>
+                        5. Cerca 105 nella tabella ASCII → 'i'<br>
+                        <br>
+                        <strong>Risultato: "Hi"</strong>
+                    </div>
+                </div>
+
+                <div class="exercise">
+                    <h4>🔤 Codificatore ASCII</h4>
+                    <p>Inserisci un testo da codificare (max 20 caratteri):</p>
+                    <input type="text" id="text-encode" placeholder="Es: Ciao" maxlength="20">
+                    <button class="btn" onclick="encodeASCII()">Codifica</button>
+                    <button class="btn" style="background: #6c757d;" onclick="showEncodeSteps()">Mostra Passaggi Dettagliati</button>
+                    <div id="result-encode"></div>
+                </div>
+
+                <div class="exercise">
+                    <h4>🔓 Decodificatore ASCII</h4>
+                    <p>Inserisci codice binario (multipli di 8 bit):</p>
+                    <textarea id="text-decode" rows="3" placeholder="Es: 0100001101101001011000010110111100100000"></textarea>
+                    <button class="btn" onclick="decodeASCII()">Decodifica</button>
+                    <div id="result-decode"></div>
+                </div>
+
+                <div class="exercise">
+                    <h4>🎯 Esercizio 1: Codifica il tuo nome</h4>
+                    <p>Inserisci il tuo nome (solo prima lettera maiuscola):</p>
+                    <input type="text" id="your-name" placeholder="Es: Mario">
+                    <button class="btn" onclick="encodeUserName()">Codifica</button>
+                    <div id="result-your-name"></div>
+                </div>
+
+                <div class="exercise">
+                    <h4>🎯 Esercizio 2: Qual è questo carattere?</h4>
+                    <p>Il codice binario <strong>01000001</strong> rappresenta quale lettera?</p>
+                    <input type="text" id="ex-char1" placeholder="Inserisci una lettera" maxlength="1">
+                    <button class="btn" onclick="checkChar('ex-char1', 'A')">Verifica</button>
+                    <button class="btn" style="background: #17a2b8;" onclick="showCharHint('01000001')">Aiuto</button>
+                    <div id="result-ex-char1"></div>
+                </div>
+
+                <div class="exercise">
+                    <h4>🎯 Esercizio 3: Codifica un numero</h4>
+                    <p>Codifica il carattere <strong>'5'</strong> (il numero cinque come carattere)</p>
+                    <input type="text" id="ex-num" placeholder="Inserisci il codice binario (8 bit)">
+                    <button class="btn" onclick="checkBinaryChar('ex-num', '00110101')">Verifica</button>
+                    <button class="btn" style="background: #17a2b8;" onclick="showNumHint()">Aiuto</button>
+                    <div id="result-ex-num"></div>
+                </div>
+
+                <div class="exercise">
+                    <h4>🎯 Esercizio 4: Decodifica la parola</h4>
+                    <p>Decodifica: <strong>01000011010010010100000101001111</strong></p>
+                    <input type="text" id="ex-word" placeholder="Inserisci la parola decodificata">
+                    <button class="btn" onclick="checkDecodedWord('ex-word', 'CIAO')">Verifica</button>
+                    <button class="btn" style="background: #17a2b8;" onclick="showDecodeHint('01000011010010010100000101001111')">Aiuto</button>
+                    <div id="result-ex-word"></div>
+                </div>
+
+                <div class="exercise">
+                    <h4>🎯 Esercizio 5: Differenza maiuscola/minuscola</h4>
+                    <p>Se 'A' = 01000001 (65), quanto vale 'a' in decimale?</p>
+                    <input type="number" id="ex-lower" placeholder="Inserisci il valore decimale">
+                    <button class="btn" onclick="checkLowerCase('ex-lower', 97)">Verifica</button>
+                    <button class="btn" style="background: #17a2b8;" onclick="showLowerHint()">Aiuto</button>
+                    <div id="result-ex-lower"></div>
+                </div>
+
+                <div class="exercise">
+                    <h4>🎯 Esercizio 6: Messaggio segreto</h4>
+                    <p>Decodifica: <strong>01010110011010010110000100100000010011000111010101101110011001110110000100100000001101010</strong></p>
+                    <input type="text" id="mystery" placeholder="Inserisci il testo decodificato">
+                    <button class="btn" onclick="checkDecoded()">Verifica</button>
+                    <button class="btn" style="background: #17a2b8;" onclick="showMysteryHint()">Aiuto</button>
+                    <div id="result-mystery"></div>
+                </div>
+
+                <div class="exercise">
+                    <h4>🎯 Esercizio 7: Trova l'errore</h4>
+                    <p>Questo codice ha un errore. Quale carattere è sbagliato?<br>
+                    <strong>010010000110010101101100011011000110111</strong> (dovrebbe essere "Hello")</p>
+                    <input type="text" id="ex-error" placeholder="Qual è il problema?">
+                    <button class="btn" onclick="checkError()">Verifica</button>
+                    <button class="btn" style="background: #17a2b8;" onclick="showErrorHint()">Aiuto</button>
+                    <div id="result-ex-error"></div>
+                </div>
+            </div>
+
+            <!-- SEZIONE QUIZ -->
+            <div id="quiz" class="section">
+                <h2 style="color: #667eea; margin-bottom: 20px;">Quiz Finale</h2>
+                
+                <div class="score-board">
+                    <div>Risposte Corrette: <span id="quiz-score">0</span> / 5</div>
+                </div>
+
+                <div class="exercise">
+                    <h4>Domanda 1: Cos'è un algoritmo?</h4>
+                    <button class="choice-btn" onclick="selectAnswer(this, 1, 'b')">A) Un tipo di hardware</button>
+                    <button class="choice-btn" onclick="selectAnswer(this, 1, 'c')">B) Un linguaggio di programmazione</button>
+                    <button class="choice-btn" onclick="selectAnswer(this, 1, 'a')">C) Un procedimento per risolvere un problema</button>
+                    <div id="quiz-result-1"></div>
+                </div>
+
+                <div class="exercise">
+                    <h4>Domanda 2: Quanto vale 1 Byte?</h4>
+                    <button class="choice-btn" onclick="selectAnswer(this, 2, 'c')">A) 2 bit</button>
+                    <button class="choice-btn" onclick="selectAnswer(this, 2, 'b')">B) 4 bit</button>
+                    <button class="choice-btn" onclick="selectAnswer(this, 2, 'a')">C) 8 bit</button>
+                    <div id="quiz-result-2"></div>
+                </div>
+
+                <div class="exercise">
+                    <h4>Domanda 3: Quale di questi è un software?</h4>
+                    <button class="choice-btn" onclick="selectAnswer(this, 3, 'b')">A) RAM</button>
+                    <button class="choice-btn" onclick="selectAnswer(this, 3, 'a')">B) Windows</button>
+                    <button class="choice-btn" onclick="selectAnswer(this, 3, 'c')">C) CPU</button>
+                    <div id="quiz-result-3"></div>
+                </div>
+
+                <div class="exercise">
+                    <h4>Domanda 4: Quanto vale il prefisso Mega (M)?</h4>
+                    <button class="choice-btn" onclick="selectAnswer(this, 4, 'c')">A) 10³</button>
+                    <button class="choice-btn" onclick="selectAnswer(this, 4, 'a')">B) 10⁶</button>
+                    <button class="choice-btn" onclick="selectAnswer(this, 4, 'b')">C) 10⁹</button>
+                    <div id="quiz-result-4"></div>
+                </div>
+
+                <div class="exercise">
+                    <h4>Domanda 5: Il numero binario 1010 vale in decimale:</h4>
+                    <button class="choice-btn" onclick="selectAnswer(this, 5, 'b')">A) 8</button>
+                    <button class="choice-btn" onclick="selectAnswer(this, 5, 'a')">B) 10</button>
+                    <button class="choice-btn" onclick="selectAnswer(this, 5, 'c')">C) 12</button>
+                    <div id="quiz-result-5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        let total = 0;
+        let quizAnswers = {};
+        let quizScore = 0;
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function convertDec2Bin() {
+            const dec = parseInt(document.getElementById('dec2bin').value);
+            const result = document.getElementById('result-dec2bin');
+            
+            if (isNaN(dec) || dec < 0) {
+                result.innerHTML = '<div class="result incorrect">❌ Inserisci un numero valido!</div>';
+                return;
+            }
+            
+            const bin = dec.toString(2).padStart(8, '0');
+            let explanation = `<div class="result correct">`;
+            explanation += `✅ ${dec} in base 10 = <strong>${bin}</strong> in base 2<br><br>`;
+            explanation += `<div class="binary-grid">`;
+            for (let i = 0; i < bin.length; i++) {
+                explanation += `<div class="binary-cell">${bin[i]}</div>`;
+            }
+            explanation += `</div></div>`;
+            result.innerHTML = explanation;
+        }
+
+        function showStepsDec2Bin() {
+            const dec = parseInt(document.getElementById('dec2bin').value);
+            const result = document.getElementById('result-dec2bin');
+            
+            if (isNaN(dec) || dec < 0) {
+                result.innerHTML = '<div class="result incorrect">❌ Inserisci prima un numero!</div>';
+                return;
+            }
+            
+            let steps = `<div class="result info">📝 <strong>Passaggi per convertire ${dec}:</strong><br><br>`;
+            steps += `<div style="font-family: monospace; background: white; padding: 15px; border-radius: 8px;">`;
+            
+            let n = dec;
+            let binary = '';
+            let stepNum = 1;
+            
+            while (n > 0) {
+                const remainder = n % 2;
+                const quotient = Math.floor(n / 2);
+                steps += `${stepNum}. ${n} : 2 = ${quotient} resto <strong>${remainder}</strong><br>`;
+                binary = remainder + binary;
+                n = quotient;
+                stepNum++;
+            }
+            
+            steps += `</div><br>`;
+            steps += `Leggendo i resti dal basso verso l'alto: <strong>${binary}</strong><br>`;
+            steps += `In formato a 8 bit: <strong>${binary.padStart(8, '0')}</strong></div>`;
+            result.innerHTML = steps;
+        }
+
+        function showHint(decimal) {
+            const result = document.getElementById('result-ex-67');
+            let hint = `<div class="result info">💡 <strong>Suggerimento:</strong><br><br>`;
+            hint += `Dividi ${decimal} per 2 ripetutamente:<br>`;
+            hint += `<div style="font-family: monospace; margin-top: 10px;">`;
+            
+            let n = decimal;
+            while (n > 0) {
+                const remainder = n % 2;
+                const quotient = Math.floor(n / 2);
+                hint += `${n} : 2 = ${quotient} resto ${remainder}<br>`;
+                n = quotient;
+            }
+            
+            hint += `</div><br>Ora leggi i resti dal basso verso l'alto! 📚</div>`;
+            result.innerHTML = hint;
+        }
+
+        function showHintBin2Dec(binary) {
+            const result = document.getElementById('result-ex-binary');
+            let hint = `<div class="result info">💡 <strong>Suggerimento:</strong><br><br>`;
+            hint += `Per ${binary}:<br>`;
+            hint += `<div style="font-family: monospace; margin-top: 10px; background: white; padding: 10px; border-radius: 5px;">`;
+            
+            let sum = 0;
+            let calculation = '';
+            for (let i = 0; i < binary.length; i++) {
+                const bit = binary[binary.length - 1 - i];
+                const power = Math.pow(2, i);
+                const value = parseInt(bit) * power;
+                sum += value;
+                if (bit === '1') {
+                    calculation += `${bit}×2<sup>${i}</sup>(=${power}) + `;
+                }
+            }
+            calculation = calculation.slice(0, -3);
+            
+            hint += `${calculation}<br>`;
+            hint += `</div><br>Calcola la somma! 🧮</div>`;
+            result.innerHTML = hint;
+        }
+
+        function checkDecimal(inputId, binaryStr, expectedDec) {
+            const input = parseInt(document.getElementById(inputId).value);
+            const result = document.getElementById('result-' + inputId);
+            
+            if (input === expectedDec) {
+                result.innerHTML = `<div class="result correct">✅ Perfetto! ${binaryStr} in binario = ${expectedDec} in decimale</div>`;
+                updateScore(true);
+            } else {
+                result.innerHTML = `<div class="result incorrect">❌ Riprova! Usa il metodo delle potenze di 2</div>`;
+                updateScore(false);
+            }
+        }
+
+        function convertBin2Dec() {
+            const bin = document.getElementById('bin2dec').value.trim();
+            const result = document.getElementById('result-bin2dec');
+            
+            if (!/^[01]+$/.test(bin)) {
+                result.innerHTML = '<div class="result incorrect">❌ Inserisci solo 0 e 1!</div>';
+                return;
+            }
+            
+            const dec = parseInt(bin, 2);
+            let explanation = `<div class="result correct">`;
+            explanation += `✅ <strong>${bin}</strong> in base 2 = <strong>${dec}</strong> in base 10<br><br>`;
+            explanation += `Calcolo: `;
+            for (let i = 0; i < bin.length; i++) {
+                const bit = bin[bin.length - 1 - i];
+                const power = Math.pow(2, i);
+                if (bit === '1') {
+                    explanation += `${bit}×2<sup>${i}</sup> + `;
+                }
+            }
+            explanation = explanation.slice(0, -3) + ` = ${dec}</div>`;
+            result.innerHTML = explanation;
+        }
+
+        function checkBinary(inputId, expectedDec) {
+            const input = document.getElementById(inputId).value.trim();
+            const result = document.getElementById('result-' + inputId);
+            const expectedBin = expectedDec.toString(2);
+            
+            if (input === expectedBin) {
+                result.innerHTML = `<div class="result correct">✅ Corretto! ${expectedDec} = ${expectedBin} in binario</div>`;
+                updateScore(true);
+            } else {
+                result.innerHTML = `<div class="result incorrect">❌ Riprova! Suggerimento: dividi per 2 ripetutamente</div>`;
+                updateScore(false);
+            }
+        }
+
+        function convertUnits() {
+            const value = parseFloat(document.getElementById('multi-value').value);
+            const from = document.getElementById('from-unit').value;
+            const to = document.getElementById('to-unit').value;
+            const result = document.getElementById('result-units');
+            
+            if (isNaN(value)) {
+                result.innerHTML = '<div class="result incorrect">❌ Inserisci un valore valido!</div>';
+                return;
+            }
+            
+            const units = {
+                'b': 1,
+                'B': 8,
+                'kb': 1000,
+                'kB': 8000,
+                'Mb': 1000000,
+                'MB': 8000000,
+                'Gb': 1000000000,
+                'GB': 8000000000,
+                'Tb': 1000000000000,
+                'TB': 8000000000000
+            };
+            
+            const inBits = value * units[from];
+            const finalValue = inBits / units[to];
+            
+            result.innerHTML = `<div class="result correct">✅ ${value} ${from} = <strong>${finalValue.toLocaleString('it-IT')}</strong> ${to}</div>`;
+        }
+
+        function checkAnswer(inputId, expected, unit) {
+            const input = parseFloat(document.getElementById(inputId).value);
+            const result = document.getElementById('result-' + inputId);
+            
+            if (input === expected) {
+                result.innerHTML = `<div class="result correct">✅ Esatto! La risposta è ${expected.toLocaleString('it-IT')} ${unit}</div>`;
+                updateScore(true);
+            } else {
+                result.innerHTML = `<div class="result incorrect">❌ Non è corretto. Riprova!</div>`;
+                updateScore(false);
+            }
+        }
+
+        function updateScore(correct) {
+            total++;
+            if (correct) score++;
+            document.getElementById('score').textContent = score;
+            document.getElementById('total').textContent = total;
+        }
+
+        function encodeASCII() {
+            const text = document.getElementById('text-encode').value;
+            const result = document.getElementById('result-encode');
+            
+            if (!text) {
+                result.innerHTML = '<div class="result incorrect">❌ Inserisci un testo!</div>';
+                return;
+            }
+            
+            let binary = '';
+            let details = '<div class="result info">🔐 Codifica ASCII:<br><br>';
+            
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const code = char.charCodeAt(0);
+                const bin = code.toString(2).padStart(8, '0');
+                binary += bin;
+                details += `<strong>${char}</strong> → ${code} → ${bin}<br>`;
+            }
+            
+            details += `<br><strong>Risultato completo:</strong><br>${binary}</div>`;
+            result.innerHTML = details;
+        }
+
+        function showEncodeSteps() {
+            const text = document.getElementById('text-encode').value;
+            const result = document.getElementById('result-encode');
+            
+            if (!text) {
+                result.innerHTML = '<div class="result incorrect">❌ Inserisci prima un testo!</div>';
+                return;
+            }
+            
+            let steps = '<div class="result info">📝 <strong>Passaggi dettagliati:</strong><br><br>';
+            let binary = '';
+            
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const code = char.charCodeAt(0);
+                const bin = code.toString(2).padStart(8, '0');
+                binary += bin;
+                
+                steps += `<div style="background: white; padding: 10px; border-radius: 5px; margin: 10px 0;">`;
+                steps += `<strong>Carattere ${i+1}: "${char}"</strong><br>`;
+                steps += `1️⃣ Codice ASCII decimale: ${code}<br>`;
+                steps += `2️⃣ Conversione in binario: ${bin}<br>`;
+                steps += `</div>`;
+            }
+            
+            steps += `<br><strong>Risultato finale:</strong><br>`;
+            steps += `<div style="background: white; padding: 10px; border-radius: 5px; word-break: break-all;">${binary}</div>`;
+            steps += `<br><strong>Lunghezza:</strong> ${text.length} caratteri × 8 bit = ${text.length * 8} bit totali</div>`;
+            result.innerHTML = steps;
+        }
+
+        function encodeUserName() {
+            const name = document.getElementById('your-name').value;
+            const result = document.getElementById('result-your-name');
+            
+            if (!name) {
+                result.innerHTML = '<div class="result incorrect">❌ Inserisci il tuo nome!</div>';
+                return;
+            }
+            
+            let binary = '';
+            let details = '<div class="result correct">✅ Codifica del tuo nome:<br><br>';
+            
+            for (let i = 0; i < name.length; i++) {
+                const char = name[i];
+                const code = char.charCodeAt(0);
+                const bin = code.toString(2).padStart(8, '0');
+                binary += bin;
+                details += `<strong>${char}</strong> → ${code} → ${bin}<br>`;
+            }
+            
+            details += `<br><strong>Il tuo nome in binario:</strong><br>`;
+            details += `<div style="background: white; padding: 10px; border-radius: 5px; word-break: break-all; font-family: monospace;">${binary}</div>`;
+            details += `</div>`;
+            result.innerHTML = details;
+        }
+
+        function checkChar(inputId, expectedChar) {
+            const input = document.getElementById(inputId).value.toUpperCase();
+            const result = document.getElementById('result-' + inputId);
+            
+            if (input === expectedChar) {
+                result.innerHTML = `<div class="result correct">✅ Esatto! 01000001 = 65 = '${expectedChar}'</div>`;
+                updateScore(true);
+            } else {
+                result.innerHTML = `<div class="result incorrect">❌ Non è corretto. Prova a convertire in decimale prima!</div>`;
+                updateScore(false);
+            }
+        }
+
+        function showCharHint(binary) {
+            const result = document.getElementById('result-ex-char1');
+            const decimal = parseInt(binary, 2);
+            result.innerHTML = `<div class="result info">💡 <strong>Suggerimento:</strong><br><br>
+                1. Converti ${binary} in decimale<br>
+                2. Il risultato è ${decimal}<br>
+                3. Ricorda: 'A'-'Z' vanno da 65 a 90<br>
+                4. Quale lettera corrisponde a ${decimal}?</div>`;
+        }
+
+        function checkBinaryChar(inputId, expectedBinary) {
+            const input = document.getElementById(inputId).value.replace(/\s/g, '');
+            const result = document.getElementById('result-' + inputId);
+            
+            if (input === expectedBinary) {
+                const decimal = parseInt(expectedBinary, 2);
+                result.innerHTML = `<div class="result correct">✅ Perfetto! '5' = ${decimal} = ${expectedBinary}</div>`;
+                updateScore(true);
+            } else {
+                result.innerHTML = `<div class="result incorrect">❌ Riprova! Ricorda che i numeri '0'-'9' vanno da 48 a 57</div>`;
+                updateScore(false);
+            }
+        }
+
+        function showNumHint() {
+            const result = document.getElementById('result-ex-num');
+            result.innerHTML = `<div class="result info">💡 <strong>Suggerimento:</strong><br><br>
+                1. Il carattere '5' ha codice ASCII 53<br>
+                2. Converti 53 in binario<br>
+                3. Usa 8 bit (aggiungi zeri a sinistra se necessario)<br>
+                <br>Ricorda: '0'=48, '1'=49, '2'=50, '3'=51, '4'=52, '5'=53...</div>`;
+        }
+
+        function checkDecodedWord(inputId, expectedWord) {
+            const input = document.getElementById(inputId).value.toUpperCase();
+            const result = document.getElementById('result-' + inputId);
+            
+            if (input === expectedWord) {
+                result.innerHTML = `<div class="result correct">🎉 Perfetto! Hai decodificato correttamente: "${expectedWord}"</div>`;
+                updateScore(true);
+            } else {
+                result.innerHTML = `<div class="result incorrect">❌ Non è corretto. Ricorda di dividere in blocchi da 8 bit!</div>`;
+                updateScore(false);
+            }
+        }
+
+        function showDecodeHint(binary) {
+            const result = document.getElementById('result-ex-word');
+            let hint = `<div class="result info">💡 <strong>Suggerimento:</strong><br><br>`;
+            hint += `Dividi in blocchi da 8 bit:<br>`;
+            hint += `<div style="background: white; padding: 10px; border-radius: 5px; margin: 10px 0; font-family: monospace;">`;
+            
+            for (let i = 0; i < binary.length; i += 8) {
+                const byte = binary.substr(i, 8);
+                const decimal = parseInt(byte, 2);
+                hint += `${byte} → ${decimal} → ?<br>`;
+            }
+            
+            hint += `</div>Ora cerca i valori decimali nella tabella ASCII!</div>`;
+            result.innerHTML = hint;
+        }
+
+        function checkLowerCase(inputId, expected) {
+            const input = parseInt(document.getElementById(inputId).value);
+            const result = document.getElementById('result-' + inputId);
+            
+            if (input === expected) {
+                result.innerHTML = `<div class="result correct">✅ Esatto! La differenza tra maiuscole e minuscole è sempre 32</div>`;
+                updateScore(true);
+            } else {
+                result.innerHTML = `<div class="result incorrect">❌ Riprova! Pensa alla differenza tra maiuscole e minuscole</div>`;
+                updateScore(false);
+            }
+        }
+
+        function showLowerHint() {
+            const result = document.getElementById('result-ex-lower');
+            result.innerHTML = `<div class="result info">💡 <strong>Suggerimento:</strong><br><br>
+                • 'A' (maiuscola) = 65<br>
+                • La differenza tra maiuscola e minuscola è sempre 32<br>
+                • 'a' = 'A' + 32<br>
+                • Quindi 'a' = 65 + 32 = ?</div>`;
+        }
+
+        function showMysteryHint() {
+            const result = document.getElementById('result-mystery');
+            const binary = '01010110011010010110000100100000010011000111010101101110011001110110000100100000001101010';
+            result.innerHTML = `<div class="result info">💡 <strong>Suggerimento:</strong><br><br>
+                Il messaggio ha ${binary.length / 8} caratteri.<br>
+                Primi due caratteri:<br>
+                • 01010110 → 86 → 'V'<br>
+                • 01101001 → 105 → 'i'<br>
+                <br>Continua tu con gli altri!</div>`;
+        }
+
+        function checkError() {
+            const input = document.getElementById('ex-error').value.toLowerCase();
+            const result = document.getElementById('result-ex-error');
+            
+            if (input.includes('o') || input.includes('ultimo') || input.includes('manca') || input.includes('bit')) {
+                result.innerHTML = `<div class="result correct">✅ Esatto! Manca un bit all'ultima lettera 'o'. Dovrebbe essere 01101111 (8 bit) non 0110111 (7 bit)</div>`;
+                updateScore(true);
+            } else {
+                result.innerHTML = `<div class="result incorrect">❌ Suggerimento: conta i bit di ogni carattere!</div>`;
+                updateScore(false);
+            }
+        }
+
+        function showErrorHint() {
+            const result = document.getElementById('result-ex-error');
+            result.innerHTML = `<div class="result info">💡 <strong>Suggerimento:</strong><br><br>
+                Dividi la stringa in gruppi:<br>
+                <div style="background: white; padding: 10px; border-radius: 5px; margin: 10px 0; font-family: monospace;">
+                01001000 (8 bit) → H ✓<br>
+                01100101 (8 bit) → e ✓<br>
+                01101100 (8 bit) → l ✓<br>
+                01101100 (8 bit) → l ✓<br>
+                0110111 (? bit) → o ?<br>
+                </div>
+                Quanti bit ha l'ultimo carattere? Dovrebbero essere sempre 8!</div>`;
+        }
+
+        function decodeASCII() {
+            const binary = document.getElementById('text-decode').value.replace(/\s/g, '');
+            const result = document.getElementById('result-decode');
+            
+            if (binary.length % 8 !== 0) {
+                result.innerHTML = '<div class="result incorrect">❌ Il codice deve essere multiplo di 8 bit!</div>';
+                return;
+            }
+            
+            let text = '';
+            let details = '<div class="result info">🔓 Decodifica ASCII:<br><br>';
+            
+            for (let i = 0; i < binary.length; i += 8) {
+                const byte = binary.substr(i, 8);
+                const dec = parseInt(byte, 2);
+                const char = String.fromCharCode(dec);
+                text += char;
+                details += `${byte} → ${dec} → <strong>${char}</strong><br>`;
+            }
+            
+            details += `<br><strong>Testo:</strong> ${text}</div>`;
+            result.innerHTML = details;
+        }
+
+        function checkDecoded() {
+            const input = document.getElementById('mystery').value.trim();
+            const result = document.getElementById('result-mystery');
+            
+            if (input === "Via Lunga 5") {
+                result.innerHTML = '<div class="result correct">🎉 Perfetto! Hai decodificato il messaggio correttamente!</div>';
+                updateScore(true);
+            } else {
+                result.innerHTML = '<div class="result incorrect">❌ Non è corretto. Suggerimento: usa il decodificatore sopra!</div>';
+                updateScore(false);
+            }
+        }
+
+        function selectAnswer(btn, questionNum, correctAnswer) {
+            const siblings = btn.parentElement.querySelectorAll('.choice-btn');
+            siblings.forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            
+            if (!quizAnswers[questionNum]) {
+                quizAnswers[questionNum] = correctAnswer;
+                const result = document.getElementById(`quiz-result-${questionNum}`);
+                
+                if (btn.textContent.startsWith(correctAnswer.toUpperCase())) {
+                    result.innerHTML = '<div class="result correct">✅ Corretto!</div>';
+                    quizScore++;
+                } else {
+                    result.innerHTML = '<div class="result incorrect">❌ Risposta errata</div>';
+                }
+                
+                document.getElementById('quiz-score').textContent = quizScore;
+            }
+        }
+    </script>
+</body>
+</html>
